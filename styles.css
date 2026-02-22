@@ -1,0 +1,340 @@
+/* ===== leejinha.com 스타일 – 미니멀, 타이포그래피 중심 ===== */
+:root {
+  --bg: #fafafa;
+  --bg-alt: #f5f5f5;
+  --text: #1a1a1a;
+  --text-muted: #666;
+  --border: #e0e0e0;
+  --link: #1a1a1a;
+  --link-underline: #1a1a1a;
+  --font-sans: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: 'Noto Serif KR', Georgia, serif;
+  --space-unit: 8px;
+  --space-s: calc(var(--space-unit) * 2);
+  --space-m: calc(var(--space-unit) * 4);
+  --space-l: calc(var(--space-unit) * 6);
+  --space-xl: calc(var(--space-unit) * 10);
+  --space-2xl: calc(var(--space-unit) * 14);
+  --max-width: 720px;
+  --transition: 0.2s ease;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--link);
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--link-underline);
+  text-underline-offset: 3px;
+}
+
+/* ===== 네비게이션 (미니멀) ===== */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: var(--space-m) var(--space-l);
+  background: rgba(250, 250, 250, 0.9);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(8px);
+  transition: box-shadow var(--transition);
+}
+
+.nav.scrolled {
+  box-shadow: 0 1px 0 var(--border);
+}
+
+.nav-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-logo {
+  font-weight: 500;
+  font-size: 1rem;
+  letter-spacing: -0.02em;
+}
+
+.nav-logo:hover {
+  text-decoration: none;
+  opacity: 0.7;
+}
+
+.nav-home {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+.nav-home:hover {
+  color: var(--text);
+}
+
+/* ===== 히어로 (한 줄 문장 + 사진) ===== */
+.hero {
+  padding: calc(120px + var(--space-2xl)) var(--space-l) var(--space-2xl);
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+}
+
+.hero-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xl);
+}
+
+.hero-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.hero-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 4.5vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.hero-title br {
+  display: block;
+}
+
+.hero-photo {
+  flex-shrink: 0;
+  margin: 0;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid var(--border);
+  background: var(--bg-alt);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+}
+
+.hero-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ===== 메인 블록 공통 ===== */
+.main {
+  padding-bottom: var(--space-2xl);
+}
+
+.block {
+  padding: var(--space-xl) var(--space-l);
+  border-bottom: 1px solid var(--border);
+}
+
+.block:last-of-type {
+  border-bottom: none;
+}
+
+.block-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+.block-label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: var(--space-m);
+}
+
+/* ===== 인트로 문단 (지원동기, 생활신조) ===== */
+.intro {
+  font-size: 1rem;
+  color: var(--text);
+}
+
+.intro p {
+  margin-bottom: var(--space-m);
+  color: var(--text-muted);
+}
+
+.intro p:last-child {
+  margin-bottom: 0;
+}
+
+.intro-lead {
+  color: var(--text) !important;
+  font-weight: 500;
+}
+
+/* ===== 인용 ===== */
+.quote {
+  font-family: var(--font-serif);
+  font-size: clamp(1.35rem, 3vw, 1.65rem);
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: var(--space-m);
+  letter-spacing: -0.02em;
+}
+
+/* ===== 리스트 (제목 + 설명, leejinha 프로젝트 리스트 스타일) ===== */
+.list {
+  list-style: none;
+}
+
+.list-item {
+  padding: var(--space-m) 0;
+  border-bottom: 1px solid var(--border);
+  display: block;
+}
+
+.list-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.list-item:first-child {
+  padding-top: 0;
+}
+
+.list-title {
+  display: block;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: var(--space-unit);
+  letter-spacing: -0.02em;
+}
+
+.list-meta {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: var(--space-unit);
+}
+
+.list-desc {
+  display: block;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
+.list-item-weak .list-desc {
+  font-style: normal;
+}
+
+/* ===== 푸터 ===== */
+.footer {
+  padding: var(--space-xl) var(--space-l);
+  background: var(--bg-alt);
+  border-top: 1px solid var(--border);
+}
+
+.footer-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  text-align: center;
+}
+
+.footer-name {
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: var(--text);
+  margin-bottom: var(--space-unit);
+}
+
+.footer-tagline {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* ===== 반응형 ===== */
+@media (max-width: 768px) {
+  .nav {
+    padding: var(--space-s) var(--space-m);
+  }
+
+  .hero {
+    padding: calc(80px + var(--space-xl)) var(--space-m) var(--space-xl);
+    min-height: 50vh;
+  }
+
+  .hero-inner {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .hero-content {
+    order: 1;
+  }
+
+  .hero-photo {
+    order: 2;
+    width: 160px;
+    height: 160px;
+  }
+
+  .hero-title {
+    font-size: 1.5rem;
+  }
+
+  .block {
+    padding: var(--space-l) var(--space-m);
+  }
+
+  .block-label {
+    margin-bottom: var(--space-s);
+  }
+
+  .list-item {
+    padding: var(--space-s) 0;
+  }
+
+  .footer {
+    padding: var(--space-l) var(--space-m);
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-title {
+    font-size: 1.35rem;
+  }
+
+  body {
+    font-size: 16px;
+  }
+}
